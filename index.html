@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>เรซูเม่ (Resume) - นางสาวอมรรัตน์ ปัจจัยโก</title>
+
+    <!-- Google Fonts: Prompt -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <style>
+        /* ตัวแปรสีโทนฟ้า (Blue Theme Palette) */
+        :root {
+            --primary-navy: #0f172a;      /* สีกรมท่าเข้มสำหรับพื้นหลัง Sidebar */
+            --primary-blue: #1d4ed8;      /* สีน้ำเงิน Royal Blue หลัก */
+            --accent-sky: #0ea5e9;        /* สีฟ้าสว่าง Sky Blue สำหรับจุดเน้น */
+            --light-blue-bg: #f0f9ff;     /* สีพื้นหลังฟ้าอ่อนสะอาดตา */
+            --soft-blue-card: #e0f2fe;    /* สีฟ้าพาสเทลสำหรับ Badge/Card */
+            --text-dark: #1e293b;
+            --text-muted: #64748b;
+            --sidebar-width: 320px;
+        }
+
+        /* ตั้งค่าฟอนต์ Prompt ทั้งหน้าเว็บ */
+        body {
+            font-family: 'Prompt', sans-serif;
+            color: var(--text-dark);
+            background-color: #f8fafc;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* การตั้งค่า Left Sidebar Navbar */
+        #sideNav {
+            background: linear-gradient(180deg, var(--primary-navy) 0%, #1e3a8a 100%);
+            color: #ffffff;
+            z-index: 1030;
+        }
+
+        /* รูปโปรไฟล์วงกลม */
+        .profile-img-container {
+            position: relative;
+            width: 150px;
+            height: 150px;
+            margin: 0 auto;
+        }
+
+        .profile-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border: 4px solid rgba(56, 189, 248, 0.4);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .profile-img:hover {
+            transform: scale(1.04);
+            border-color: var(--accent-sky);
+        }
+
+        /* ลิงก์เมนูใน Navbar */
+        #sideNav .navbar-nav .nav-item .nav-link {
+            color: rgba(255, 255, 255, 0.75);
+            font-weight: 400;
+            letter-spacing: 0.5px;
+            padding: 0.65rem 1.25rem;
+            border-radius: 0.5rem;
+            margin-bottom: 0.25rem;
+            transition: all 0.25s ease;
+            display: flex;
+            align-items: center;
+        }
+
+        #sideNav .navbar-nav .nav-item .nav-link i {
+            font-size: 1.1rem;
+            margin-right: 0.75rem;
+            color: var(--accent-sky);
+            transition: color 0.25s ease;
+        }
+
+        #sideNav .navbar-nav .nav-item .nav-link:hover,
+        #sideNav .navbar-nav .nav-item .nav-link.active {
+            color: #ffffff;
+            background-color: rgba(14, 165, 233, 0.2);
+            font-weight: 500;
+            transform: translateX(4px);
+        }
+
+        #sideNav .navbar-nav .nav-item .nav-link.active {
+            background-color: var(--accent-sky);
+            box-shadow: 0 4px 12px rgba(14, 165, 233, 0.35);
+        }
+
+        #sideNav .navbar-nav .nav-item .nav-link.active i {
+            color: #ffffff;
+        }
+
+        /* ปุ่ม Social Media ใน Sidebar */
+        .social-btn {
+            width: 38px;
+            height: 38px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: #ffffff;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .social-btn:hover {
+            background-color: var(--accent-sky);
+            color: #ffffff;
+            transform: translateY(-3px);
+        }
+
+        /* Responsive Layout สำหรับหน้าจอ Desktop (lg ขึ้นไป) */
+        @media (min-width: 992px) {
+            #sideNav {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: var(--sidebar-width);
+                height: 100vh;
+                flex-direction: column;
+                padding: 2rem 1.5rem;
+                overflow-y: auto;
+            }
+
+            /* Custom Scrollbar สำหรับ Sidebar */
+            #sideNav::-webkit-scrollbar {
+                width: 5px;
+            }
+            #sideNav::-webkit-scrollbar-thumb {
+                background: rgba(255, 255, 255, 0.2);
+                border-radius: 10px;
+            }
+
+            #mainContent {
+                margin-left: var(--sidebar-width);
+            }
+        }
+
+        /* การตกแต่งส่วนเนื้อหาหลัก (Main Content) */
+        .resume-section {
+            padding: 4.5rem 2rem;
+            border-bottom: 1px solid #e2e8f0;
+            min-height: auto;
+        }
+
+        @media (min-width: 768px) {
+            .resume-section {
+                padding: 5rem 3.5rem;
+            }
+        }
+
+        .section-title {
+            font-weight: 700;
+            color: var(--primary-navy);
+            position: relative;
+            display: inline-block;
+            margin-bottom: 2.5rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -10px;
+            width: 55px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-blue), var(--accent-sky));
+            border-radius: 2px;
+        }
+
+        /* การออกแบบ Timeline ประสบการณ์ทำงานและการศึกษา */
+        .timeline {
+            position: relative;
+            padding-left: 2rem;
+            border-left: 3px solid #bae6fd;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 2.5rem;
+        }
+
+        .timeline-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: -2.65rem;
+            top: 0.25rem;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background-color: var(--accent-sky);
+            border: 4px solid #ffffff;
+            box-shadow: 0 0 0 3px #bae6fd;
+        }
+
+        .timeline-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 1rem;
+            padding: 1.5rem;
+            box-shadow: 0 4px 15px rgba(15, 23, 42, 0.03);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .timeline-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(29, 78, 216, 0.08);
+            border-color: #bae6fd;
+        }
+
+        .badge-date {
+            background-color: var(--soft-blue-card);
+            color: var(--primary-blue);
+            font-weight: 500;
+            padding: 0.4em 0.85em;
+            border-radius: 2rem;
+            font-size: 0.85rem;
+        }
+
+        /* Progress Bar ทักษะ */
+        .progress {
+            height: 10px;
+            border-radius: 1rem;
+            background-color: #e2e8f0;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            background: linear-gradient(90deg, var(--primary-blue), var(--accent-sky));
+            border-radius: 1rem;
+        }
+
+        .skill-badge {
+            background-color: #ffffff;
+            color: var(--text-dark);
+            border: 1px solid #cbd5e1;
+            padding: 0.5rem 1rem;
+            border-radius: 0.75rem;
+            font-weight: 400;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.2s ease;
+        }
+
+        .skill-badge:hover {
+            border-color: var(--accent-sky);
+            background-color: var(--light-blue-bg);
+            color: var(--primary-blue);
+            transform: translateY(-2px);
+        }
+
+        /* Card ผลงานเด่น */
+        .portfolio-card {
+            border: none;
+            border-radius: 1rem;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+            transition: all 0.3s ease;
+            height: 100%;
+            background: #ffffff;
+        }
+
+        .portfolio-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 15px 30px rgba(29, 78, 216, 0.12);
+        }
+
+        .portfolio-img-wrapper {
+            overflow: hidden;
+            height: 200px;
+            background-color: var(--light-blue-bg);
+        }
+
+        .portfolio-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .portfolio-card:hover .portfolio-img-wrapper img {
+            transform: scale(1.08);
+        }
+
+        /* ปุ่มหลักโทนสีฟ้า */
+        .btn-blue-primary {
+            background: linear-gradient(135deg, var(--primary-blue), var(--accent-sky));
+            border: none;
+            color: #ffffff;
+            font-weight: 500;
+            padding: 0.65rem 1.5rem;
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 14px rgba(29, 78, 216, 0.25);
+            transition: all 0.3s ease;
+        }
+
+        .btn-blue-primary:hover {
+            color: #ffffff;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(14, 165, 233, 0.35);
+        }
+
+        .btn-blue-outline {
+            border: 2px solid var(--primary-blue);
+            color: var(--primary-blue);
+            font-weight: 500;
+            padding: 0.6rem 1.5rem;
+            border-radius: 0.75rem;
+            background: transparent;
+            transition: all 0.3s ease;
+        }
+
+        .btn-blue-outline:hover {
+            background-color: var(--primary-blue);
+            color: #ffffff;
+        }
+
+        /* การตั้งค่าสำหรับการสั่งพิมพ์ (Print-Friendly CSS) */
+        @media print {
+            body {
+                background-color: #ffffff !important;
+                font-size: 12pt;
+            }
+            #sideNav {
+                position: static !important;
+                width: 100% !important;
+                height: auto !important;
+                background: #0f172a !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+                padding: 1.5rem !important;
+            }
+            #sideNav .navbar-toggler,
+            #sideNav .navbar-nav,
+            .no-print {
+                display: none !important;
+            }
+            #mainContent {
+                margin-left: 0 !important;
+            }
+            .resume-section {
+                padding: 1.5rem 0 !important;
+                page-break-inside: avoid;
+            }
+            .timeline-card, .portfolio-card {
+                box-shadow: none !important;
+                border: 1px solid #cbd5e1 !important;
+            }
+        }
+    </style>
+</head>
+<body data-bs-spy="scroll" data-bs-target="#sideNav" data-bs-root-margin="0px 0px -40%" tabindex="0">
+
+    <!-- =================================================================
+         LEFT SIDEBAR NAVBAR (แสดงด้านซ้ายบน Desktop / ด้านบนสุดบน Mobile)
+         ================================================================= -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top" id="sideNav">
+        <div class="container-fluid flex-lg-column align-items-lg-center px-3 px-lg-0">
+            
+            <!-- ส่วนแสดงรูปและชื่อบนมือถือ -->
+            <a class="navbar-brand d-flex align-items-center d-lg-none" href="#about">
+                <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=150&q=80" 
+                     onerror="this.src='https://placehold.co/150x150/0ea5e9/ffffff?text=AP'"
+                     alt="รูปโปรไฟล์" class="rounded-circle me-2 border border-2 border-info" width="40" height="40" style="object-fit: cover;">
+                <span class="fw-semibold fs-6">นางสาวอมรรัตน์ ปัจจัยโก</span>
+            </a>
+
+            <!-- ปุ่ม Hamburger สำหรับเปิดเมนูบนมือถือ/แท็บเล็ต -->
+            <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <!-- เนื้อหาภายใน Sidebar (ซ่อน/เปิดได้บนมือถือ, แสดงตลอดบน Desktop) -->
+            <div class="collapse navbar-collapse flex-lg-column w-100 mt-3 mt-lg-0" id="navbarResponsive">
+                
+                <!-- รูปโปรไฟล์ขนาดใหญ่ (แสดงเฉพาะบน Desktop) -->
+                <div class="d-none d-lg-block text-center mb-3">
+                    <div class="profile-img-container mb-3">
+                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80" 
+                             onerror="this.src='https://placehold.co/300x300/0ea5e9/ffffff?text=Amornrat'"
+                             alt="นางสาวอมรรัตน์ ปัจจัยโก" class="rounded-circle profile-img">
+                    </div>
+                    <h1 class="h5 fw-bold text-white mb-1">นางสาวอมรรัตน์ ปัจจัยโก</h1>
+                    <p class="text-info small fw-medium mb-0">Senior Full-Stack Developer & UI/UX</p>
+                </div>
+
+                <!-- เส้นคั่นบางๆ -->
+                <hr class="w-100 border-light opacity-25 my-3 d-none d-lg-block">
+
+                <!-- เมนูนำทาง (Scrollspy Links) -->
+                <ul class="navbar-nav flex-column w-100 mb-3">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#about">
+                            <i class="bi bi-person-badge"></i> เกี่ยวกับฉัน
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#experience">
+                            <i class="bi bi-briefcase"></i> ประสบการณ์ทำงาน
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#education">
+                            <i class="bi bi-mortarboard"></i> การศึกษา
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#skills">
+                            <i class="bi bi-code-slash"></i> ทักษะความสามารถ
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#portfolio">
+                            <i class="bi bi-grid-1x2"></i> ผลงานเด่น
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">
+                            <i class="bi bi-envelope-paper"></i> ติดต่อฉัน
+                        </a>
+                    </li>
+                </ul>
+
+                <!-- เส้นคั่น -->
+                <hr class="w-100 border-light opacity-25 my-2">
+
+                <!-- ข้อมูลติดต่อเบื้องต้นใน Sidebar -->
+                <div class="w-100 text-start px-2 py-2 small text-white-50">
+                    <div class="d-flex align-items-center mb-2">
+                        <i class="bi bi-envelope-fill text-info me-2"></i>
+                        <span class="text-truncate">amornrat.dev@example.com</span>
+                    </div>
+                    <div class="d-flex align-items-center mb-2">
+                        <i class="bi bi-telephone-fill text-info me-2"></i>
+                        <span>089-123-4567</span>
+                    </div>
+                    <div class="d-flex align-items-center">
+                        <i class="bi bi-geo-alt-fill text-info me-2"></i>
+                        <span>กรุงเทพมหานคร, ประเทศไทย</span>
+                    </div>
+                </div>
+
+                <!-- ไอคอน Social Media -->
+                <div class="d-flex justify-content-center gap-2 mt-3 pt-2 w-100">
+                    <a href="https://linkedin.com" target="_blank" class="social-btn" title="LinkedIn">
+                        <i class="bi bi-linkedin"></i>
+                    </a>
+                    <a href="https://github.com" target="_blank" class="social-btn" title="GitHub">
+                        <i class="bi bi-github"></i>
+                    </a>
+                    <a href="https://behance.net" target="_blank" class="social-btn" title="Behance">
+                        <i class="bi bi-behance"></i>
+                    </a>
+                    <a href="https://line.me" target="_blank" class="social-btn" title="Line ID">
+                        <i class="bi bi-line"></i>
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </nav>
+
+    <!-- =================================================================
+         MAIN CONTENT (เนื้อหาหลักด้านขวามือ)
+         ================================================================= -->
+    <main id="mainContent" class="pt-5 pt-lg-0">
+
+        <!-- 1. ส่วนเกี่ยวกับฉัน (About Me) -->
+        <section class="resume-section bg-white" id="about">
+            <div class="container-fluid max-w-4xl">
+                <div class="d-inline-flex align-items-center px-3 py-1 rounded-pill mb-3" style="background-color: var(--soft-blue-card); color: var(--primary-blue);">
+                    <span class="spinner-grow spinner-grow-sm me-2" role="status" aria-hidden="true"></span>
+                    <small class="fw-medium">พร้อมร่วมงานและเปิดรับโอกาสใหม่ (Available for Work)</small>
+                </div>
+
+                <h1 class="display-5 fw-bold mb-2" style="color: var(--primary-navy);">
+                    สวัสดีค่ะ, ดิฉัน <span style="color: var(--primary-blue);">นางสาวอมรรัตน์ ปัจจัยโก</span>
+                </h1>
+                <h2 class="h4 text-secondary fw-normal mb-4">
+                    นักพัฒนาซอฟต์แวร์ (Full-Stack Developer) & นักออกแบบประสบการณ์ผู้ใช้ (UI/UX Designer)
+                </h2>
+
+                <p class="lead text-muted mb-4" style="line-height: 1.8;">
+                    นักพัฒนาเว็บแอปพลิเคชันที่มีประสบการณ์มากกว่า 5 ปี เชี่ยวชาญในการสร้างระบบเว็บที่ทันสมัย รวดเร็ว และตอบโจทย์ผู้ใช้งานจริง ผสมผสานทักษะด้านการเขียนโค้ดที่มีประสิทธิภาพเข้ากับการออกแบบ UI/UX ที่สะอาดตาและใช้งานง่าย มุ่งมั่นที่จะส่งมอบซอฟต์แวร์คุณภาพสูงเพื่อขับเคลื่อนธุรกิจให้เติบโต
+                </p>
+
+                <!-- ข้อมูลสรุปสั้นๆ (Quick Highlights) -->
+                <div class="row g-3 mb-4">
+                    <div class="col-6 col-md-3">
+                        <div class="p-3 rounded-4 border bg-light text-center">
+                            <h3 class="h4 fw-bold mb-0" style="color: var(--primary-blue);">5+ ปี</h3>
+                            <small class="text-muted">ประสบการณ์ทำงาน</small>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="p-3 rounded-4 border bg-light text-center">
+                            <h3 class="h4 fw-bold mb-0" style="color: var(--primary-blue);">30+</h3>
+                            <small class="text-muted">โปรเจกต์ที่สำเร็จ</small>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="p-3 rounded-4 border bg-light text-center">
+                            <h3 class="h4 fw-bold mb-0" style="color: var(--primary-blue);">15+</h3>
+                            <small class="text-muted">ลูกค้าองค์กร</small>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="p-3 rounded-4 border bg-light text-center">
+                            <h3 class="h4 fw-bold mb-0" style="color: var(--primary-blue);">100%</h3>
+                            <small class="text-muted">ความมุ่งมั่นตั้งใจ</small>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ปุ่ม Action (ดาวน์โหลด PDF / พิมพ์หน้าเว็บ / ติดต่อ) -->
+                <div class="d-flex flex-wrap gap-3 no-print">
+                    <button onclick="window.print()" class="btn btn-blue-primary d-inline-flex align-items-center">
+                        <i class="bi bi-printer-fill me-2"></i> พิมพ์ / บันทึกเป็น PDF
+                    </button>
+                    <a href="#contact" class="btn btn-blue-outline d-inline-flex align-items-center">
+                        <i class="bi bi-chat-dots-fill me-2"></i> ติดต่อพูดคุยงาน
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. ส่วนประสบการณ์ทำงาน (Work Experience) -->
+        <section class="resume-section" id="experience">
+            <div class="container-fluid">
+                <h2 class="section-title h3">ประสบการณ์ทำงาน</h2>
+
+                <div class="timeline mt-2">
+                    <!-- ประสบการณ์ที่ 1 -->
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-card">
+                            <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-2">
+                                <div>
+                                    <h3 class="h5 fw-bold mb-1" style="color: var(--primary-navy);">Senior Full-Stack Developer</h3>
+                                    <div class="text-primary fw-medium">
+                                        <i class="bi bi-building me-1"></i> บริษัท สยามดิจิทัล โซลูชั่นส์ จำกัด (มหาชน)
+                                    </div>
+                                </div>
+                                <span class="badge-date mt-2 mt-md-0 align-self-start">ม.ค. 2023 - ปัจจุบัน</span>
+                            </div>
+                            <p class="text-muted mb-3">
+                                ออกแบบสถาปัตยกรรมและพัฒนาแพลตฟอร์ม E-Commerce และระบบบริหารจัดการองค์กร (ERP) รองรับผู้ใช้งานพร้อมกันมากกว่า 50,000 คนต่อวัน
+                            </p>
+                            <ul class="text-muted small mb-0 ps-3">
+                                <li class="mb-1">ปรับปรุงประสิทธิภาพการโหลดหน้าเว็บ (Core Web Vitals) ให้เร็วขึ้น 45% ด้วยการทำ Caching และ Code Splitting</li>
+                                <li class="mb-1">พัฒนา Design System ร่วมกับทีม UX/UI ช่วยลดเวลาการพัฒนาฟีเจอร์ใหม่ลง 30%</li>
+                                <li>ดูแลและให้คำปรึกษา (Mentoring) แก่นักพัฒนา Junior ในทีมจำนวน 5 คน</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- ประสบการณ์ที่ 2 -->
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-card">
+                            <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-2">
+                                <div>
+                                    <h3 class="h5 fw-bold mb-1" style="color: var(--primary-navy);">Frontend Developer & UI Designer</h3>
+                                    <div class="text-primary fw-medium">
+                                        <i class="bi bi-building me-1"></i> บริษัท บลูสกาย ครีเอทีฟ เทค จำกัด
+                                    </div>
+                                </div>
+                                <span class="badge-date mt-2 mt-md-0 align-self-start">มิ.ย. 2020 - ธ.ค. 2022</span>
+                            </div>
+                            <p class="text-muted mb-3">
+                                รับผิดชอบการออกแบบ Wireframe, Prototype บน Figma และพัฒนาส่วนติดต่อผู้ใช้งาน (Frontend) สำหรับเว็บแอปพลิเคชันกลุ่มธุรกิจ FinTech และ HealthTech
+                            </p>
+                            <ul class="text-muted small mb-0 ps-3">
+                                <li class="mb-1">สร้าง Responsive Web Application ด้วย Bootstrap 5, React และ TypeScript รองรับทุกขนาดหน้าจอ</li>
+                                <li>เชื่อมต่อ RESTful APIs และระบบยืนยันตัวตนความปลอดภัยสูง (OAuth 2.0 / JWT)</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- ประสบการณ์ที่ 3 -->
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-card">
+                            <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-2">
+                                <div>
+                                    <h3 class="h5 fw-bold mb-1" style="color: var(--primary-navy);">Junior Web Developer</h3>
+                                    <div class="text-primary fw-medium">
+                                        <i class="bi bi-building me-1"></i> บริษัท เน็กซ์เจน ซอฟต์แวร์ สตูดิโอ จำกัด
+                                    </div>
+                                </div>
+                                <span class="badge-date mt-2 mt-md-0 align-self-start">พ.ค. 2019 - พ.ค. 2020</span>
+                            </div>
+                            <p class="text-muted mb-0">
+                                พัฒนาเว็บไซต์องค์กร ระบบจัดการเนื้อหา (CMS) และดูแลฐานข้อมูล MySQL รวมถึงแก้ไขบั๊กและปรับปรุงระบบตามความต้องการของลูกค้า
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. ส่วนการศึกษา (Education) -->
+        <section class="resume-section bg-white" id="education">
+            <div class="container-fluid">
+                <h2 class="section-title h3">ประวัติการศึกษา</h2>
+
+                <div class="row g-4 mt-1">
+                    <!-- ปริญญาตรี -->
+                    <div class="col-md-6">
+                        <div class="timeline-card h-100 border-start border-4" style="border-left-color: var(--primary-blue) !important;">
+                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                <span class="badge-date">2015 - 2019</span>
+                                <span class="badge bg-primary-subtle text-primary rounded-pill">เกียรตินิยมอันดับ 2</span>
+                            </div>
+                            <h3 class="h5 fw-bold mt-2 mb-1" style="color: var(--primary-navy);">วิทยาศาสตรบัณฑิต (วท.บ.)</h3>
+                            <p class="text-primary fw-medium mb-2">สาขาวิชาวิทยาการคอมพิวเตอร์ (Computer Science)</p>
+                            <p class="text-muted small mb-2">
+                                <i class="bi bi-geo-alt me-1"></i> มหาวิทยาลัยเทคโนโลยีพระจอมเกล้าธนบุรี (KMUTT)
+                            </p>
+                            <p class="text-muted small mb-0">
+                                เกรดเฉลี่ยสะสม (GPAX): <strong>3.48</strong> | โปรเจกต์จบ: ระบบวิเคราะห์พฤติกรรมผู้ใช้งานเว็บไซต์ด้วย Machine Learning
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- ใบรับรอง / อบรมเพิ่มเติม -->
+                    <div class="col-md-6">
+                        <div class="timeline-card h-100 border-start border-4" style="border-left-color: var(--accent-sky) !important;">
+                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                <span class="badge-date">2021 - 2024</span>
+                                <span class="badge bg-info-subtle text-info-emphasis rounded-pill">ใบรับรองวิชาชีพ</span>
+                            </div>
+                            <h3 class="h5 fw-bold mt-2 mb-1" style="color: var(--primary-navy);">หลักสูตรและใบรับรอง (Certifications)</h3>
+                            <ul class="text-muted small ps-3 mt-2 mb-0">
+                                <li class="mb-2"><strong>Google UX Design Professional Certificate</strong> - Coursera (2023)</li>
+                                <li class="mb-2"><strong>AWS Certified Cloud Practitioner</strong> - Amazon Web Services (2022)</li>
+                                <li><strong>Modern Full-Stack Web Development Bootcamp</strong> - Skooldio (2021)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. ส่วนทักษะความสามารถ (Skills) -->
+        <section class="resume-section" id="skills">
+            <div class="container-fluid">
+                <h2 class="section-title h3">ทักษะความสามารถ</h2>
+
+                <div class="row g-5 mt-1">
+                    <!-- คอลัมน์ซ้าย: ทักษะหลักแบบ Progress Bars -->
+                    <div class="col-lg-6">
+                        <h3 class="h5 fw-semibold mb-4" style="color: var(--primary-navy);">
+                            <i class="bi bi-bar-chart-line-fill text-primary me-2"></i>ความเชี่ยวชาญหลัก (Core Competencies)
+                        </h3>
+
+                        <div class="mb-4">
+                            <div class="d-flex justify-content-between mb-1">
+                                <span class="fw-medium">HTML5 / CSS3 / Bootstrap 5 / Tailwind</span>
+                                <span class="text-primary fw-semibold">95%</span>
+                            </div>
+                            <div class="progress">
+                                <div class="progress-bar" role="progressbar" style="width: 95%" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100"></div>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <div class="d-flex justify-content-between mb-1">
+                                <span class="fw-medium">JavaScript (ES6+) / TypeScript / React</span>
+                                <span class="text-primary fw-semibold">90%</span>
+                            </div>
+                            <div class="progress">
+                                <div class="progress-bar" role="progressbar" style="width: 90%" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100"></div>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <div class="d-flex justify-content-between mb-1">
+                                <span class="fw-medium">Node.js / Express / RESTful API</span>
+                                <span class="text-primary fw-semibold">85%</span>
+                            </div>
+                            <div class="progress">
+                                <div class="progress-bar" role="progressbar" style="width: 85%" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100"></div>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <div class="d-flex justify-content-between mb-1">
+                                <span class="fw-medium">UI/UX Design (Figma / Adobe XD / Prototyping)</span>
+                                <span class="text-primary fw-semibold">88%</span>
+                            </div>
+                            <div class="progress">
+                                <div class="progress-bar" role="progressbar" style="width: 88%" aria-valuenow="88" aria-valuemin="0" aria-valuemax="100"></div>
+                            </div>
+                        </div>
+
+                        <div class="mb-0">
+                            <div class="d-flex justify-content-between mb-1">
+                                <span class="fw-medium">Database (PostgreSQL / MySQL / MongoDB)</span>
+                                <span class="text-primary fw-semibold">80%</span>
+                            </div>
+                            <div class="progress">
+                                <div class="progress-bar" role="progressbar" style="width: 80%" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- คอลัมน์ขวา: เครื่องมือและทักษะเสริมแบบ Badges -->
+                    <div class="col-lg-6">
+                        <h3 class="h5 fw-semibold mb-4" style="color: var(--primary-navy);">
+                            <i class="bi bi-tools text-primary me-2"></i>เทคโนโลยีและเครื่องมือ (Tech Stack & Tools)
+                        </h3>
+
+                        <div class="mb-4">
+                            <p class="small text-muted fw-medium mb-2">Frontend & Frameworks</p>
+                            <div class="d-flex flex-wrap gap-2">
+                                <span class="skill-badge"><i class="bi bi-filetype-html text-primary"></i> HTML5</span>
+                                <span class="skill-badge"><i class="bi bi-filetype-css text-info"></i> CSS3 / SCSS</span>
+                                <span class="skill-badge"><i class="bi bi-bootstrap-fill text-primary"></i> Bootstrap 5</span>
+                                <span class="skill-badge"><i class="bi bi-code-square text-info"></i> React.js</span>
+                                <span class="skill-badge"><i class="bi bi-layers text-primary"></i> Next.js</span>
+                                <span class="skill-badge"><i class="bi bi-wind text-info"></i> Tailwind CSS</span>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <p class="small text-muted fw-medium mb-2">Backend, Cloud & DevOps</p>
+                            <div class="d-flex flex-wrap gap-2">
+                                <span class="skill-badge"><i class="bi bi-server text-primary"></i> Node.js</span>
+                                <span class="skill-badge"><i class="bi bi-database text-info"></i> PostgreSQL</span>
+                                <span class="skill-badge"><i class="bi bi-git text-primary"></i> Git / GitHub</span>
+                                <span class="skill-badge"><i class="bi bi-box-seam text-info"></i> Docker</span>
+                                <span class="skill-badge"><i class="bi bi-cloud-check text-primary"></i> AWS / Vercel</span>
+                            </div>
+                        </div>
+
+                        <div>
+                            <p class="small text-muted fw-medium mb-2">Soft Skills & ภาษา</p>
+                            <div class="d-flex flex-wrap gap-2">
+                                <span class="skill-badge"><i class="bi bi-people text-primary"></i> การทำงานเป็นทีม (Agile/Scrum)</span>
+                                <span class="skill-badge"><i class="bi bi-lightbulb text-info"></i> การแก้ปัญหาเชิงระบบ</span>
+                                <span class="skill-badge"><i class="bi bi-translate text-primary"></i> ภาษาไทย (เจ้าของภาษา)</span>
+                                <span class="skill-badge"><i class="bi bi-globe text-info"></i> ภาษาอังกฤษ (ดีมาก - TOEIC 820)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. ส่วนผลงานเด่น (Portfolio / Projects) -->
+        <section class="resume-section bg-white" id="portfolio">
+            <div class="container-fluid">
+                <h2 class="section-title h3">ผลงานเด่น (Portfolio)</h2>
+
+                <div class="row g-4 mt-1">
+                    <!-- โปรเจกต์ 1 -->
+                    <div class="col-md-6 col-xl-4">
+                        <div class="card portfolio-card">
+                            <div class="portfolio-img-wrapper">
+                                <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=600&q=80" 
+                                     onerror="this.src='https://placehold.co/600x400/e0f2fe/1d4ed8?text=FinTech+Dashboard'"
+                                     alt="BlueWealth Dashboard">
+                            </div>
+                            <div class="card-body p-4 d-flex flex-column">
+                                <div class="mb-2">
+                                    <span class="badge bg-primary-subtle text-primary me-1">Web App</span>
+                                    <span class="badge bg-info-subtle text-info-emphasis">UI/UX</span>
+                                </div>
+                                <h3 class="h5 fw-bold mb-2" style="color: var(--primary-navy);">BlueWealth FinTech Dashboard</h3>
+                                <p class="text-muted small flex-grow-1">
+                                    ระบบแดชบอร์ดวิเคราะห์พอร์ตการลงทุนและรายรับ-รายจ่ายแบบเรียลไทม์ พร้อมกราฟแสดงผลเชิงลึกและระบบแจ้งเตือนอัจฉริยะ
+                                </p>
+                                <div class="pt-3 border-top d-flex justify-content-between align-items-center">
+                                    <small class="text-muted">React • Bootstrap 5 • Chart.js</small>
+                                    <button class="btn btn-sm btn-outline-primary rounded-pill px-3" data-bs-toggle="modal" data-bs-target="#projectModal1">
+                                        ดูรายละเอียด
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- โปรเจกต์ 2 -->
+                    <div class="col-md-6 col-xl-4">
+                        <div class="card portfolio-card">
+                            <div class="portfolio-img-wrapper">
+                                <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=600&q=80" 
+                                     onerror="this.src='https://placehold.co/600x400/e0f2fe/1d4ed8?text=MediCare+Booking'"
+                                     alt="MediCare Hospital System">
+                            </div>
+                            <div class="card-body p-4 d-flex flex-column">
+                                <div class="mb-2">
+                                    <span class="badge bg-primary-subtle text-primary me-1">HealthTech</span>
+                                    <span class="badge bg-info-subtle text-info-emphasis">Full-Stack</span>
+                                </div>
+                                <h3 class="h5 fw-bold mb-2" style="color: var(--primary-navy);">MediCare ระบบนัดหมายแพทย์ออนไลน์</h3>
+                                <p class="text-muted small flex-grow-1">
+                                    แพลตฟอร์มจองคิวพบแพทย์ ปรึกษาแพทย์ทางไกล (Telemedicine) และดูประวัติการรักษาออนไลน์สำหรับคลินิกและโรงพยาบาล
+                                </p>
+                                <div class="pt-3 border-top d-flex justify-content-between align-items-center">
+                                    <small class="text-muted">Next.js • Node.js • PostgreSQL</small>
+                                    <button class="btn btn-sm btn-outline-primary rounded-pill px-3" data-bs-toggle="modal" data-bs-target="#projectModal2">
+                                        ดูรายละเอียด
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- โปรเจกต์ 3 -->
+                    <div class="col-md-6 col-xl-4">
+                        <div class="card portfolio-card">
+                            <div class="portfolio-img-wrapper">
+                                <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=600&q=80" 
+                                     onerror="this.src='https://placehold.co/600x400/e0f2fe/1d4ed8?text=Smart+ERP+System'"
+                                     alt="CloudInventory ERP">
+                            </div>
+                            <div class="card-body p-4 d-flex flex-column">
+                                <div class="mb-2">
+                                    <span class="badge bg-primary-subtle text-primary me-1">SaaS</span>
+                                    <span class="badge bg-info-subtle text-info-emphasis">Enterprise</span>
+                                </div>
+                                <h3 class="h5 fw-bold mb-2" style="color: var(--primary-navy);">CloudStock ระบบจัดการคลังสินค้า</h3>
+                                <p class="text-muted small flex-grow-1">
+                                    ระบบบริหารจัดการสต็อกสินค้า เชื่อมต่อบาร์โค้ด ออกใบกำกับภาษีอัตโนมัติ และสรุปยอดขายรายสาขาสำหรับธุรกิจ SME
+                                </p>
+                                <div class="pt-3 border-top d-flex justify-content-between align-items-center">
+                                    <small class="text-muted">TypeScript • Bootstrap 5 • AWS</small>
+                                    <button class="btn btn-sm btn-outline-primary rounded-pill px-3" data-bs-toggle="modal" data-bs-target="#projectModal3">
+                                        ดูรายละเอียด
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. ส่วนติดต่อฉัน (Contact) -->
+        <section class="resume-section border-bottom-0" id="contact">
+            <div class="container-fluid">
+                <h2 class="section-title h3">ติดต่อฉัน (Contact)</h2>
+
+                <div class="row g-4 mt-1">
+                    <!-- ข้อมูลการติดต่อ -->
+                    <div class="col-lg-5">
+                        <div class="p-4 rounded-4 text-white h-100" style="background: linear-gradient(135deg, var(--primary-navy), var(--primary-blue));">
+                            <h3 class="h4 fw-bold mb-3">มาเริ่มสร้างสรรค์ผลงานด้วยกัน</h3>
+                            <p class="text-white-50 small mb-4" style="line-height: 1.7;">
+                                หากคุณกำลังมองหานักพัฒนาเว็บไซต์ หรือต้องการปรึกษาเกี่ยวกับโปรเจกต์ใหม่ สามารถส่งข้อความหาดิฉันได้ทันที ยินดีให้บริการและพูดคุยค่ะ
+                            </p>
+
+                            <div class="d-flex align-items-start mb-3">
+                                <div class="rounded-circle bg-white bg-opacity-10 p-2 me-3 text-info">
+                                    <i class="bi bi-envelope-fill fs-5"></i>
+                                </div>
+                                <div>
+                                    <small class="text-white-50 d-block">อีเมล</small>
+                                    <span class="fw-medium">amornrat.dev@example.com</span>
+                                </div>
+                            </div>
+
+                            <div class="d-flex align-items-start mb-3">
+                                <div class="rounded-circle bg-white bg-opacity-10 p-2 me-3 text-info">
+                                    <i class="bi bi-telephone-fill fs-5"></i>
+                                </div>
+                                <div>
+                                    <small class="text-white-50 d-block">เบอร์โทรศัพท์</small>
+                                    <span class="fw-medium">089-123-4567</span>
+                                </div>
+                            </div>
+
+                            <div class="d-flex align-items-start mb-4">
+                                <div class="rounded-circle bg-white bg-opacity-10 p-2 me-3 text-info">
+                                    <i class="bi bi-geo-alt-fill fs-5"></i>
+                                </div>
+                                <div>
+                                    <small class="text-white-50 d-block">ที่อยู่</small>
+                                    <span class="fw-medium">เขตจตุจักร กรุงเทพมหานคร 10900</span>
+                                </div>
+                            </div>
+
+                            <div class="pt-3 border-top border-white border-opacity-10">
+                                <small class="text-white-50 d-block mb-2">ช่องทางโซเชียลมีเดีย</small>
+                                <div class="d-flex gap-2">
+                                    <a href="https://linkedin.com" target="_blank" class="social-btn"><i class="bi bi-linkedin"></i></a>
+                                    <a href="https://github.com" target="_blank" class="social-btn"><i class="bi bi-github"></i></a>
+                                    <a href="https://behance.net" target="_blank" class="social-btn"><i class="bi bi-behance"></i></a>
+                                    <a href="https://line.me" target="_blank" class="social-btn"><i class="bi bi-line"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ฟอร์มส่งข้อความติดต่อ -->
+                    <div class="col-lg-7">
+                        <div class="timeline-card h-100">
+                            <h3 class="h5 fw-bold mb-4" style="color: var(--primary-navy);">ส่งข้อความถึงดิฉัน</h3>
+                            
+                            <!-- กล่องแจ้งเตือนเมื่อส่งข้อความสำเร็จ (แทน alert) -->
+                            <div id="contactAlert" class="alert alert-success d-none align-items-center rounded-3" role="alert">
+                                <i class="bi bi-check-circle-fill me-2 fs-5"></i>
+                                <div>ส่งข้อความเรียบร้อยแล้ว! ขอบคุณที่ติดต่อเข้ามา ดิฉันจะรีบตอบกลับโดยเร็วที่สุดค่ะ</div>
+                            </div>
+
+                            <form id="contactForm">
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <label for="senderName" class="form-label small fw-medium">ชื่อ - นามสกุล <span class="text-danger">*</span></label>
+                                        <input type="text" class="form-control rounded-3 py-2" id="senderName" placeholder="ระบุชื่อของคุณ" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="senderEmail" class="form-label small fw-medium">อีเมลติดต่อกลับ <span class="text-danger">*</span></label>
+                                        <input type="email" class="form-control rounded-3 py-2" id="senderEmail" placeholder="name@example.com" required>
+                                    </div>
+                                    <div class="col-12">
+                                        <label for="subject" class="form-label small fw-medium">หัวข้อเรื่อง <span class="text-danger">*</span></label>
+                                        <input type="text" class="form-control rounded-3 py-2" id="subject" placeholder="เช่น สนใจร่วมงาน / สอบถามรายละเอียดโปรเจกต์" required>
+                                    </div>
+                                    <div class="col-12">
+                                        <label for="message" class="form-label small fw-medium">ข้อความ <span class="text-danger">*</span></label>
+                                        <textarea class="form-control rounded-3" id="message" rows="4" placeholder="พิมพ์รายละเอียดข้อความของคุณที่นี่..." required></textarea>
+                                    </div>
+                                    <div class="col-12 mt-4">
+                                        <button type="submit" class="btn btn-blue-primary w-100 py-2">
+                                            <i class="bi bi-send-fill me-2"></i> ส่งข้อความ
+                                        </button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="py-4 text-center text-muted small bg-white border-top">
+            <div class="container">
+                <p class="mb-0">© 2026 นางสาวอมรรัตน์ ปัจจัยโก (Amornrat Patchaiko). สงวนลิขสิทธิ์.</p>
+            </div>
+        </footer>
+
+    </main>
+
+    <!-- =================================================================
+         MODALS สำหรับดูรายละเอียดผลงาน (Portfolio Modals)
+         ================================================================= -->
+    <!-- Modal 1 -->
+    <div class="modal fade" id="projectModal1" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content rounded-4 border-0 shadow">
+                <div class="modal-header border-bottom-0 pb-0">
+                    <h5 class="modal-title fw-bold" style="color: var(--primary-navy);">BlueWealth FinTech Dashboard</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=600&q=80" 
+                         onerror="this.src='https://placehold.co/600x350/e0f2fe/1d4ed8?text=FinTech+Dashboard'"
+                         class="img-fluid rounded-3 mb-3" alt="Project 1">
+                    <p class="text-muted small">
+                        <strong>รายละเอียดโปรเจกต์:</strong> ออกแบบและพัฒนาเว็บแอปพลิเคชันสำหรับบริหารจัดการการเงินส่วนบุคคลและการลงทุน รองรับการแสดงผลกราฟแบบ Interactive และระบบแจ้งเตือนเมื่อราคาสินทรัพย์ถึงเป้าหมาย
+                    </p>
+                    <p class="text-muted small mb-0">
+                        <strong>เทคโนโลยีที่ใช้:</strong> React, TypeScript, Bootstrap 5, Chart.js, REST API
+                    </p>
+                </div>
+                <div class="modal-footer border-top-0 pt-0">
+                    <button type="button" class="btn btn-secondary rounded-pill px-4" data-bs-dismiss="modal">ปิดหน้าต่าง</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 2 -->
+    <div class="modal fade" id="projectModal2" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content rounded-4 border-0 shadow">
+                <div class="modal-header border-bottom-0 pb-0">
+                    <h5 class="modal-title fw-bold" style="color: var(--primary-navy);">MediCare ระบบนัดหมายแพทย์ออนไลน์</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=600&q=80" 
+                         onerror="this.src='https://placehold.co/600x350/e0f2fe/1d4ed8?text=MediCare+System'"
+                         class="img-fluid rounded-3 mb-3" alt="Project 2">
+                    <p class="text-muted small">
+                        <strong>รายละเอียดโปรเจกต์:</strong> ระบบจองคิวตรวจสุขภาพและปรึกษาแพทย์ผ่านวิดีโอคอล ช่วยลดระยะเวลารอคอยหน้าเคาน์เตอร์โรงพยาบาลได้มากกว่า 50% พร้อมระบบแจ้งเตือนผ่าน LINE Notify
+                    </p>
+                    <p class="text-muted small mb-0">
+                        <strong>เทคโนโลยีที่ใช้:</strong> Next.js, Node.js, PostgreSQL, WebRTC, Bootstrap 5
+                    </p>
+                </div>
+                <div class="modal-footer border-top-0 pt-0">
+                    <button type="button" class="btn btn-secondary rounded-pill px-4" data-bs-dismiss="modal">ปิดหน้าต่าง</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 3 -->
+    <div class="modal fade" id="projectModal3" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content rounded-4 border-0 shadow">
+                <div class="modal-header border-bottom-0 pb-0">
+                    <h5 class="modal-title fw-bold" style="color: var(--primary-navy);">CloudStock ระบบจัดการคลังสินค้า</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=600&q=80" 
+                         onerror="this.src='https://placehold.co/600x350/e0f2fe/1d4ed8?text=CloudStock+ERP'"
+                         class="img-fluid rounded-3 mb-3" alt="Project 3">
+                    <p class="text-muted small">
+                        <strong>รายละเอียดโปรเจกต์:</strong> ซอฟต์แวร์บนคลาวด์สำหรับธุรกิจค้าปลีกและค้าส่ง ช่วยตรวจนับสต็อกสินค้าแบบเรียลไทม์ รองรับเครื่องสแกนบาร์โค้ด และส่งออกรายงานบัญชีได้ทันที
+                    </p>
+                    <p class="text-muted small mb-0">
+                        <strong>เทคโนโลยีที่ใช้:</strong> TypeScript, React, Bootstrap 5, Node.js, AWS
+                    </p>
+                </div>
+                <div class="modal-footer border-top-0 pt-0">
+                    <button type="button" class="btn btn-secondary rounded-pill px-4" data-bs-dismiss="modal">ปิดหน้าต่าง</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Custom JavaScript สำหรับจัดการเมนูและฟอร์ม -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. ปิดเมนู Navbar อัตโนมัติบนหน้าจอมือถือเมื่อคลิกเลือกลิงก์
+            const navbarToggler = document.body.querySelector('.navbar-toggler');
+            const responsiveNavItems = [].slice.call(
+                document.querySelectorAll('#navbarResponsive .nav-link')
+            );
+            responsiveNavItems.map(function (responsiveNavItem) {
+                responsiveNavItem.addEventListener('click', () => {
+                    if (window.getComputedStyle(navbarToggler).display !== 'none') {
+                        navbarToggler.click();
+                    }
+                });
+            });
+
+            // 2. จัดการการส่งฟอร์มติดต่อ (แสดงข้อความแจ้งเตือนแบบสวยงาม)
+            const contactForm = document.getElementById('contactForm');
+            const contactAlert = document.getElementById('contactAlert');
+
+            if (contactForm) {
+                contactForm.addEventListener('submit', function (e) {
+                    e.preventDefault();
+                    
+                    // แสดงกล่องแจ้งเตือนสำเร็จ
+                    contactAlert.classList.remove('d-none');
+                    contactAlert.classList.add('d-flex');
+                    
+                    // รีเซ็ตค่าในฟอร์ม
+                    contactForm.reset();
+
+                    // ซ่อนกล่องแจ้งเตือนอัตโนมัติหลังผ่านไป 5 วินาที
+                    setTimeout(() => {
+                        contactAlert.classList.remove('d-flex');
+                        contactAlert.classList.add('d-none');
+                    }, 5000);
+                });
+            }
+        });
+    </script>
+</body>
+</html>
